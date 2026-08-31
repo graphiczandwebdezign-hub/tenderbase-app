@@ -3,13 +3,17 @@ import { View, Text, Pressable, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@/context/ThemeContext";
 import { radius } from "@/constants/radius";
+import { ColorScheme } from "@/constants/colors";
 import { NotificationItem as NotificationItemType } from "@/types";
 
-const iconMap = {
-  match: { name: "trophy-outline" as const, bgKey: "primaryLight", fgKey: "primary" },
-  closing: { name: "time-outline" as const, bgKey: "warningLight", fgKey: "warning" },
-  update: { name: "document-text-outline" as const, bgKey: "infoLight", fgKey: "info" },
-  system: { name: "information-circle-outline" as const, bgKey: "surface2", fgKey: "muted" },
+const iconMap: Record<
+  NotificationItemType["type"],
+  { name: keyof typeof Ionicons.glyphMap; bgKey: keyof ColorScheme; fgKey: keyof ColorScheme }
+> = {
+  match: { name: "trophy-outline", bgKey: "primaryLight", fgKey: "primary" },
+  closing: { name: "time-outline", bgKey: "warningLight", fgKey: "warning" },
+  update: { name: "document-text-outline", bgKey: "infoLight", fgKey: "info" },
+  system: { name: "information-circle-outline", bgKey: "surface2", fgKey: "muted" },
 };
 
 interface Props {
@@ -20,8 +24,8 @@ interface Props {
 export function NotificationItem({ item, onPress }: Props) {
   const { colors } = useTheme();
   const cfg = iconMap[item.type];
-  const iconBg = (colors as any)[cfg.bgKey];
-  const iconFg = (colors as any)[cfg.fgKey];
+  const iconBg = colors[cfg.bgKey];
+  const iconFg = colors[cfg.fgKey];
 
   return (
     <Pressable onPress={onPress} style={({ pressed }) => [styles.container, pressed && { opacity: 0.7 }]}>

@@ -21,9 +21,11 @@ export default function Home() {
   const [tenders, setTenders] = useState(mockTenders);
 
   const toggleSave = (id: string) => {
-    setTenders((prev) => prev.map((t) => (t.id === id ? { ...t, saved: !t.saved } : t)));
-    const t = tenders.find((x) => x.id === id);
-    showToast(t?.saved ? "Tender removed" : "Tender saved");
+    setTenders((prev) => {
+      const target = prev.find((x) => x.id === id);
+      showToast(target?.saved ? "Tender removed" : "Tender saved");
+      return prev.map((t) => (t.id === id ? { ...t, saved: !t.saved } : t));
+    });
   };
 
   return (
@@ -33,7 +35,7 @@ export default function Home() {
         showMenu
         onMenuPress={() => setDrawerVisible(true)}
         rightActions={
-          <Pressable onPress={() => router.push("/(tabs)/notifications" as any)} style={{ width: 40, height: 40, justifyContent: "center", alignItems: "center" }}>
+          <Pressable onPress={() => router.push("/(tabs)/notifications")} style={{ width: 40, height: 40, justifyContent: "center", alignItems: "center" }}>
             <Ionicons name="notifications-outline" size={22} color={colors.text} />
           </Pressable>
         }
@@ -43,7 +45,7 @@ export default function Home() {
           <Text style={{ fontSize: 12, color: colors.muted }}>Good morning,</Text>
           <Text style={{ fontSize: 16, fontWeight: "600", color: colors.text }}>Lee</Text>
         </View>
-        <SearchBar placeholder="Search tenders, organisations or keywords" onPress={() => router.push("/search" as any)} />
+        <SearchBar placeholder="Search tenders, organisations or keywords" onPress={() => router.push("/search")} />
         <View style={styles.statsRow}>
           <StatCard icon="add-circle" value={24} label="New" iconColor={colors.primary} iconBgColor={colors.primaryLight} />
           <StatCard icon="time" value={8} label="Closing soon" iconColor={colors.warning} iconBgColor={colors.warningLight} />
@@ -52,27 +54,27 @@ export default function Home() {
           <StatCard icon="bookmark" value={17} label="Saved" iconColor={colors.info} iconBgColor={colors.infoLight} />
           <StatCard icon="checkmark-circle" value={32} label="Matches" iconColor={colors.success} iconBgColor={colors.successLight} />
         </View>
-        <SectionHeader title="Recommended for you" linkText="View all" onLinkPress={() => router.push("/(tabs)/discover" as any)} />
+        <SectionHeader title="Recommended for you" linkText="View all" onLinkPress={() => router.push("/(tabs)/discover")} />
         {recommendedTenders().map((t) => (
-          <TenderCard key={t.id} tender={tenders.find((x) => x.id === t.id) ?? t} onPress={() => router.push(`/detail/${t.id}` as any)} onSave={() => toggleSave(t.id)} />
+          <TenderCard key={t.id} tender={tenders.find((x) => x.id === t.id) ?? t} onPress={() => router.push(`/detail/${t.id}`)} onSave={() => toggleSave(t.id)} />
         ))}
         <View style={{ marginTop: 24 }}>
-          <SectionHeader title="Closing soon" linkText="View all" onLinkPress={() => router.push("/(tabs)/discover" as any)} />
+          <SectionHeader title="Closing soon" linkText="View all" onLinkPress={() => router.push("/(tabs)/discover")} />
           {closingSoonTenders().map((t) => (
-            <TenderCard key={t.id} tender={tenders.find((x) => x.id === t.id) ?? t} onPress={() => router.push(`/detail/${t.id}` as any)} onSave={() => toggleSave(t.id)} urgent />
+            <TenderCard key={t.id} tender={tenders.find((x) => x.id === t.id) ?? t} onPress={() => router.push(`/detail/${t.id}`)} onSave={() => toggleSave(t.id)} urgent />
           ))}
         </View>
         <View style={{ marginTop: 24 }}>
           <SectionHeader title="Recent activity" />
-          <Pressable onPress={() => router.push("/detail/1" as any)} style={({ pressed }) => [styles.activityRow, { opacity: pressed ? 0.7 }]}>
+          <Pressable onPress={() => router.push("/detail/1")} style={({ pressed }) => [styles.activityRow, { opacity: pressed ? 0.7 : 1 }]}>
             <View style={[styles.activityIcon, { backgroundColor: colors.primaryLight }]}><Ionicons name="eye-outline" size={18} color={colors.primary} /></View>
             <View><Text style={{ fontSize: 14, fontWeight: "500", color: colors.text }}>Recently viewed</Text><Text style={{ fontSize: 12, color: colors.muted }}>Supply and Delivery of ICT Hardware</Text></View>
           </Pressable>
-          <Pressable onPress={() => router.push("/(tabs)/saved" as any)} style={({ pressed }) => [styles.activityRow, { opacity: pressed ? 0.7 }]}>
+          <Pressable onPress={() => router.push("/(tabs)/saved")} style={({ pressed }) => [styles.activityRow, { opacity: pressed ? 0.7 : 1 }]}>
             <View style={[styles.activityIcon, { backgroundColor: colors.infoLight }]}><Ionicons name="bookmark-outline" size={18} color={colors.info} /></View>
             <View><Text style={{ fontSize: 14, fontWeight: "500", color: colors.text }}>Recently saved</Text><Text style={{ fontSize: 12, color: colors.muted }}>Construction of Municipal Office Building</Text></View>
           </Pressable>
-          <Pressable onPress={() => router.push("/(tabs)/notifications" as any)} style={({ pressed }) => [styles.activityRow, { opacity: pressed ? 0.7 }]}>
+          <Pressable onPress={() => router.push("/(tabs)/notifications")} style={({ pressed }) => [styles.activityRow, { opacity: pressed ? 0.7 : 1 }]}>
             <View style={[styles.activityIcon, { backgroundColor: colors.successLight }]}><Ionicons name="trophy-outline" size={18} color={colors.success} /></View>
             <View><Text style={{ fontSize: 14, fontWeight: "500", color: colors.text }}>New matches</Text><Text style={{ fontSize: 12, color: colors.muted }}>3 new opportunities match your criteria</Text></View>
           </Pressable>

@@ -1,14 +1,14 @@
 import React from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
+import { useRouter, type Href } from "expo-router";
 import { useTheme } from "@/context/ThemeContext";
 import { spacing } from "@/constants/spacing";
 
 interface AppHeaderProps {
   title: string;
   showBack?: boolean;
-  backTo?: string;
+  backTo?: Href;
   showMenu?: boolean;
   onMenuPress?: () => void;
   rightActions?: React.ReactNode;
@@ -17,7 +17,7 @@ interface AppHeaderProps {
 export function AppHeader({ title, showBack, backTo, showMenu, onMenuPress, rightActions }: AppHeaderProps) {
   const { colors } = useTheme();
   const router = useRouter();
-  const handleBack = () => { if (backTo) router.push(backTo as any); else router.back(); };
+  const handleBack = () => { if (backTo) router.push(backTo); else router.back(); };
   return (
     <View style={[styles.header, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>

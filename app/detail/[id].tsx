@@ -111,7 +111,12 @@ export default function TenderDetail() {
         )}
       </ScrollView>
       <StickyCTA>
-        <Button label="" onPress={() => {}} variant="secondary" icon={saved ? "bookmark" : "bookmark-outline"} />
+        <Button
+          label={saved ? "Saved" : "Save"}
+          onPress={() => { setSaved(!saved); showToast(saved ? "Tender removed" : "Tender saved"); }}
+          variant="secondary"
+          icon={saved ? "bookmark" : "bookmark-outline"}
+        />
         <View style={{ flex: 1 }}>
           <Button label="Open Original Tender" onPress={() => showToast("Opening original tender...")} variant="primary" size="full" icon="open-outline" />
         </View>

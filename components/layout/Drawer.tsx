@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text, Pressable, ScrollView, StyleSheet, Modal } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
+import { useRouter, type Href } from "expo-router";
 import { useTheme } from "@/context/ThemeContext";
 import { spacing } from "@/constants/spacing";
 import { radius } from "@/constants/radius";
@@ -13,7 +13,7 @@ interface DrawerProps {
   activeRoute: string;
 }
 
-interface NavItem { label: string; icon: keyof typeof Ionicons.glyphMap; route: string; }
+interface NavItem { label: string; icon: keyof typeof Ionicons.glyphMap; route: Href; }
 interface NavSection { title: string; items: NavItem[]; }
 
 const navSections: NavSection[] = [
@@ -41,8 +41,8 @@ export function Drawer({ visible, onClose, activeRoute }: DrawerProps) {
   const { colors } = useTheme();
   const router = useRouter();
 
-  const handleNav = (route: string) => {
-    router.push(route as any);
+  const handleNav = (route: Href) => {
+    router.push(route);
     onClose();
   };
 

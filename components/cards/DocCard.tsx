@@ -28,7 +28,7 @@ export function DocCard({ document, onPress }: DocCardProps) {
       </View>
       <Pressable
         onPress={onPress}
-        style={({ pressed }) => [styles.btn, { opacity: pressed ? 0.7 }]}
+        style={({ pressed }) => [styles.btn, { opacity: pressed ? 0.7 : 1 }]}
       >
         <Text style={{ fontSize: 13, fontWeight: "600", color: document.downloaded ? colors.primary : colors.text }}>
           {document.downloaded ? "Open" : "Download"}

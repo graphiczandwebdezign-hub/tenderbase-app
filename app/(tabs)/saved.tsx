@@ -30,7 +30,7 @@ export default function Saved() {
       <View style={{ flex: 1, backgroundColor: colors.background }}>
         <AppHeader title="My Opportunities" showBack backTo="/(tabs)/home" />
         <View style={{ flex: 1, justifyContent: "center" }}>
-          <EmptyState icon="bookmark-outline" title="No saved tenders" description="You haven't saved any opportunities yet. Tap the bookmark icon on any tender to save it here." actionText="Discover Tenders" onActionPress={() => router.push("/(tabs)/discover" as any)} />
+          <EmptyState icon="bookmark-outline" title="No saved tenders" description="You haven't saved any opportunities yet. Tap the bookmark icon on any tender to save it here." actionText="Discover Tenders" onActionPress={() => router.push("/(tabs)/discover")} />
         </View>
       </View>
     );
@@ -51,7 +51,7 @@ export default function Saved() {
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <View style={{ paddingHorizontal: 16 }}>
-            <TenderCard tender={item} onPress={() => router.push(`/detail/${item.id}` as any)} onSave={() => toggleSave(item.id)} urgent={item.daysLeft <= 5} />
+            <TenderCard tender={item} onPress={() => router.push(`/detail/${item.id}`)} onSave={() => toggleSave(item.id)} urgent={item.daysLeft <= 5} />
           </View>
         )}
         ListFooterComponent={

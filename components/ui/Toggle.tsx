@@ -1,5 +1,5 @@
 import React from "react";
-import { Pressable, StyleSheet } from "react-native";
+import { Pressable, View, StyleSheet } from "react-native";
 import { useTheme } from "@/context/ThemeContext";
 
 interface ToggleProps {

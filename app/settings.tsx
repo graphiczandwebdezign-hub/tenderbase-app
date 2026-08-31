@@ -34,7 +34,7 @@ export default function Settings() {
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 16, paddingBottom: 80 }}>
         <Text style={[styles.label, { color: colors.muted }]}>ACCOUNT</Text>
         <View style={styles.group}>
-          <Row icon="person-outline" title="Profile" sub="Business information" onPress={() => router.push("/profile" as any)} />
+          <Row icon="person-outline" title="Profile" sub="Business information" onPress={() => router.push("/profile")} />
           <Row icon="card-outline" title="Subscription" sub="Free plan" onPress={() => showToast("Subscription info")} />
         </View>
         <Text style={[styles.label, { color: colors.muted, marginTop: 24 }]}>NOTIFICATIONS</Text>

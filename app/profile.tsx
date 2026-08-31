@@ -7,17 +7,19 @@ import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { MetadataRow } from "@/components/ui/MetadataRow";
 import { Button } from "@/components/ui/Button";
+import { useToast } from "@/context/ToastContext";
 import { radius } from "@/constants/radius";
 import { spacing } from "@/constants/spacing";
 
 export default function Profile() {
   const { colors } = useTheme();
   const router = useRouter();
+  const { showToast } = useToast();
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <AppHeader title="Profile" showBack backTo="/(tabs)/home" rightActions={
-        <Button label="Edit" variant="ghost" size="sm" />
+        <Button label="Edit" variant="ghost" size="sm" onPress={() => showToast("Edit profile coming soon")} />
       } />
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 32 }}>
         <View style={[styles.profileHeader, { backgroundColor: colors.surface, borderBottomColor: colors.border }]}>
@@ -47,10 +49,10 @@ export default function Profile() {
               <Text style={{ fontSize: 15, fontWeight: "600", color: colors.primary }}>Free Plan</Text>
               <Text style={{ fontSize: 12, color: colors.muted, marginTop: 4 }}>Upgrade for advanced filters, match scores, and unlimited saves</Text>
             </View>
-            <Button label="Upgrade" variant="primary" size="sm" />
+            <Button label="Upgrade" variant="primary" size="sm" onPress={() => showToast("Upgrade coming soon")} />
           </View>
           <View style={{ marginTop: 16 }}>
-            <Button label="Settings" variant="secondary" size="full" onPress={() => router.push("/settings" as any)} />
+            <Button label="Settings" variant="secondary" size="full" onPress={() => router.push("/settings")} />
           </View>
         </View>
       </ScrollView>

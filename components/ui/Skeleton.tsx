@@ -1,10 +1,10 @@
 import React, { useEffect, useRef } from "react";
-import { Animated, StyleSheet, ViewStyle } from "react-native";
+import { Animated, StyleSheet, ViewStyle, DimensionValue } from "react-native";
 import { useTheme } from "@/context/ThemeContext";
 import { radius } from "@/constants/radius";
 
 interface SkeletonProps {
-  width?: number | string;
+  width?: DimensionValue;
   height?: number;
   style?: ViewStyle;
 }

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, FlatList, ScrollView, StyleSheet } from "react-native";
+import { View, Text, FlatList, ScrollView, Pressable, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "@/context/ThemeContext";
@@ -33,7 +33,7 @@ export default function Discover() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <AppHeader title="Discover" showBack backTo="/(tabs)/home" rightActions={
-        <Pressable onPress={() => router.push("/search" as any)} style={{ width: 40, height: 40, justifyContent: "center", alignItems: "center" }}>
+        <Pressable onPress={() => router.push("/search")} style={{ width: 40, height: 40, justifyContent: "center", alignItems: "center" }}>
           <Ionicons name="search-outline" size={22} color={colors.text} />
         </Pressable>
       } />
@@ -58,7 +58,7 @@ export default function Discover() {
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <View style={{ paddingHorizontal: 16 }}>
-            <TenderCard tender={item} onPress={() => router.push(`/detail/${item.id}` as any)} onSave={() => toggleSave(item.id)} urgent={item.daysLeft <= 5} />
+            <TenderCard tender={item} onPress={() => router.push(`/detail/${item.id}`)} onSave={() => toggleSave(item.id)} urgent={item.daysLeft <= 5} />
           </View>
         )}
         contentContainerStyle={{ paddingBottom: 32 }}

@@ -2,7 +2,29 @@
 // TENDERBASE — COLOR SYSTEM
 // ═══════════════════════════════════════════════════════
 
-export const lightColors = {
+export interface ColorScheme {
+  ink: string;
+  navy: string;
+  background: string;
+  surface: string;
+  surface2: string;
+  border: string;
+  muted: string;
+  text: string;
+  primary: string;
+  primaryLight: string;
+  primaryDark: string;
+  success: string;
+  successLight: string;
+  warning: string;
+  warningLight: string;
+  danger: string;
+  dangerLight: string;
+  info: string;
+  infoLight: string;
+}
+
+export const lightColors: ColorScheme = {
   ink: '#0B1220',
   navy: '#111827',
   background: '#F8FAFC',
@@ -22,9 +44,9 @@ export const lightColors = {
   dangerLight: '#FEE2E2',
   info: '#0EA5E9',
   infoLight: '#E0F2FE',
-} as const;
+};
 
-export const darkColors = {
+export const darkColors: ColorScheme = {
   ink: '#F8FAFC',
   navy: '#111827',
   background: '#080D16',
@@ -44,6 +66,4 @@ export const darkColors = {
   dangerLight: '#7F1D1D',
   info: '#0EA5E9',
   infoLight: '#0C4A6E',
-} as const;
-
-export type ColorScheme = typeof lightColors;
+};
